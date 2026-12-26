@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Japanese Vocabulary Flashcards</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f3f6fb; color: #1e293b; text-align: center; }
+    main { max-width: 36rem; margin: 8vh auto; padding: 1rem; }
+    .card { background: white; border-radius: 1rem; padding: 2rem; box-shadow: 0 8px 25px #0002; }
+    #word { font-size: 2.5rem; }
+    #answer { min-height: 2em; }
+    button { font: inherit; padding: .7rem 1rem; margin: .3rem; border: 0; border-radius: .5rem; background: #2563eb; color: white; cursor: pointer; }
+    button:focus-visible { outline: 3px solid orange; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Japanese Vocabulary Flashcards</h1>
+    <p>Remember the meaning, then reveal it.</p>
+    <section class="card" aria-label="Flashcard">
+      <p id="progress"></p>
+      <p id="word" lang="ja"></p>
+      <p id="answer" aria-live="polite"></p>
+      <button id="reveal" type="button">Reveal meaning</button>
+    </section>
+    <p>
+      <button id="previous" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+    </p>
+  </main>
+  <script>
+    // Add more words here to grow your deck.
+    const cards = [
+      { word: "勉強", reading: "べんきょう", meaning: "study" },
+      { word: "約束", reading: "やくそく", meaning: "promise" },
+      { word: "経験", reading: "けいけん", meaning: "experience" },
+      { word: "便利", reading: "べんり", meaning: "convenient" },
+      { word: "挑戦", reading: "ちょうせん", meaning: "challenge" }
+    ];
+    let currentCard = 0;
+    const progress = document.getElementById("progress");
+    const word = document.getElementById("word");
+    const answer = document.getElementById("answer");
+    // Show the current word and hide its answer.
+    function showCard() {
+      progress.textContent = "Card " + (currentCard + 1) + " of " + cards.length;
+      word.textContent = cards[currentCard].word;
+      answer.textContent = "";
+    }
+    document.getElementById("reveal").addEventListener("click", function () {
+      const card = cards[currentCard];
+      answer.textContent = card.reading + " — " + card.meaning;
+    });
+    // Wrap around when moving past either end of the deck.
+    document.getElementById("previous").addEventListener("click", function () {
+      currentCard = currentCard - 1;
+      if (currentCard < 0) {
+        currentCard = cards.length - 1;
+      }
+      showCard();
+    });
+    document.getElementById("next").addEventListener("click", function () {
+      currentCard = currentCard + 1;
+      if (currentCard >= cards.length) {
+        currentCard = 0;
+      }
+      showCard();
+    });
+    showCard();
+  </script>
+</body>
+</html>
